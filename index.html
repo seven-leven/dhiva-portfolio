@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhiva Abdul Muhaimin · Architectural Design</title>
+<meta name="description" content="The architecture portfolio of Dhiva Abdul Muhaimin: six semesters of design at The Maldives National University.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">DHVA</a>
+  <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="btn" href="cv/Dhiva_Abdul_Muhaimin_CV.pdf" download>Download CV</a></div>
+</div></nav>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1 class="h">Portfolio<span>Dhiva Abdul Muhaimin · Architecture</span></h1>
+      <p id="lead"></p>
+      <div class="actions"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="cv/Dhiva_Abdul_Muhaimin_CV.pdf" download>Download CV</a></div>
+    </div>
+    <div class="art"><img src="img/hero.webp" alt="A New Familiar, Semester 6: a sectional perspective through the building"></div>
+  </div>
+
+  <section id="work"><div class="wrap">
+    <p class="kicker">Six semesters · 2023 – 2026</p>
+    <h2 class="h sec-title">Projects</h2>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section id="about" class="tint"><div class="wrap about">
+    <div class="photo"><img src="img/cards/project2.webp" alt="Balance in Movement: an axonometric section painted in watercolour" style="object-fit:contain;background:#fff"></div>
+    <div>
+      <p class="kicker">About me</p>
+      <h2 class="h sec-title" style="margin-bottom:14px">Dhiva Abdul Muhaimin</h2>
+      <p id="statement"></p>
+      <div class="cols">
+        <div><p class="kicker">Education</p><div class="list" id="edu"></div></div>
+        <div><p class="kicker">Work experience</p><div class="list" id="exp"></div>
+          <p class="kicker" style="margin-top:22px">Software</p><div class="chips" id="skills"></div></div>
+      </div>
+      <div class="actions" style="margin-top:28px"><a class="btn" href="cv/Dhiva_Abdul_Muhaimin_CV.pdf" download>Download CV (PDF)</a></div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <p class="kicker">Contact</p>
+    <h2 class="h sec-title" style="margin-bottom:10px">Say hello</h2>
+    <p><a id="mail" href="#"></a></p>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Dhiva Abdul Muhaimin</span><span>BA Architectural Design · The Maldives National University</span></div></footer>
+
+<script src="data.js"></script>
+<script>
+const S = window.SITE, P = window.PROJECTS;
+document.getElementById("lead").textContent = "Six semesters of architectural design, from a hideout shaped like a growing tree to a mixed-use neighbourhood in Vilimalé.";
+document.getElementById("statement").textContent = S.statement;
+document.getElementById("grid").innerHTML = P.map((p) => `
+  <a class="card" href="project.html?p=${p.no}">
+    <div class="pic"><img src="${p.card}" alt="${p.title}" loading="lazy"></div>
+    <div class="txt"><div class="num">${String(p.no).padStart(2, "0")}</div>
+      <div class="sem">${p.sem} · ${p.year} · ${p.kind}</div><h3>${p.title}</h3><p>${p.line}</p></div>
+  </a>`).join("");
+const row = ([a, b, c]) => `<div><small>${a}</small><b>${b}</b>${c ? `<small>${c}</small>` : ""}</div>`;
+document.getElementById("edu").innerHTML = S.education.map(row).join("");
+document.getElementById("exp").innerHTML = S.experience.map(row).join("");
+document.getElementById("skills").innerHTML = S.skills.map((s) => `<span>${s}</span>`).join("");
+const m = document.getElementById("mail"); m.textContent = S.email; m.href = "mailto:" + S.email;
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

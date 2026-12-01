@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project · Dhiva Abdul Muhaimin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">DHVA</a>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a>
+    <a class="btn" href="cv/Dhiva_Abdul_Muhaimin_CV.pdf" download>Download CV</a></div>
+</div></nav>
+
+<main class="wrap">
+  <header class="p-head">
+    <a class="back" href="index.html#work">← All projects</a>
+    <div class="num" id="num"></div>
+    <h1 class="h" id="title"></h1>
+    <div class="meta" id="meta"></div>
+    <p class="line" id="line"></p>
+  </header>
+  <div class="p-text" id="text"></div>
+  <p class="kicker" style="margin-top:28px">From the portfolio · click a page to enlarge</p>
+  <div class="pages" id="pages"></div>
+  <nav class="pn" id="pn"></nav>
+</main>
+
+<div class="lb" id="lb"><button class="x" aria-label="Close">×</button><button class="ar pv" aria-label="Previous">‹</button>
+  <img alt=""><button class="ar nx" aria-label="Next">›</button></div>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Dhiva Abdul Muhaimin</span><span>BA Architectural Design · The Maldives National University</span></div></footer>
+
+<script src="data.js"></script>
+<script>
+const P = window.PROJECTS;
+const n = Math.min(P.length, Math.max(1, +new URLSearchParams(location.search).get("p") || 1));
+const p = P[n - 1];
+document.title = `${p.title} · Dhiva Abdul Muhaimin`;
+document.getElementById("num").textContent = String(p.no).padStart(2, "0");
+document.getElementById("title").textContent = p.title;
+document.getElementById("meta").textContent = `${p.sem} · ${p.year} · ${p.kind}`;
+document.getElementById("line").textContent = p.line;
+document.getElementById("text").innerHTML = p.sections.map(([h, t]) => `<div><h4>${h}</h4><p>${t}</p></div>`).join("");
+const pages = p.pages.map((k) => `img/pages/p${String(k).padStart(2, "0")}.webp`);
+document.getElementById("pages").innerHTML = pages.map((src, i) =>
+  `<button data-i="${i}"><img src="${src}" alt="${p.title}, portfolio page ${i + 1}" loading="lazy"></button>`).join("");
+const prev = P[n - 2], next = P[n];
+document.getElementById("pn").innerHTML =
+  (prev ? `<a href="project.html?p=${prev.no}"><small>← Previous</small><b>${prev.title}</b></a>` : "<span></span>") +
+  (next ? `<a href="project.html?p=${next.no}" style="text-align:right"><small>Next →</small><b>${next.title}</b></a>` : `<a href="index.html#about" style="text-align:right"><small>Next →</small><b>About me</b></a>`);
+// lightbox
+const lb = document.getElementById("lb"), big = lb.querySelector("img"); let at = 0;
+const open = (i) => { at = (i + pages.length) % pages.length; big.src = pages[at]; lb.classList.add("on"); };
+document.getElementById("pages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) open(+b.dataset.i); });
+lb.querySelector(".x").onclick = () => lb.classList.remove("on");
+lb.querySelector(".pv").onclick = (e) => { e.stopPropagation(); open(at - 1); };
+lb.querySelector(".nx").onclick = (e) => { e.stopPropagation(); open(at + 1); };
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("on"); });
+document.addEventListener("keydown", (e) => { if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") lb.classList.remove("on"); if (e.key === "ArrowRight") open(at + 1); if (e.key === "ArrowLeft") open(at - 1); });
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
