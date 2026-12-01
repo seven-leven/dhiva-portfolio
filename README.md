@@ -5,6 +5,7 @@ Live at **https://seven-leven.github.io/dhiva-portfolio/**: six semesters of des
 ## Updating it (no coding needed)
 
 - **All the words and the project list** are in `data.js`: profile, education, experience, skills, and for each project its semester, title, one line, the text sections and which portfolio pages to show. Edit it on GitHub (the pencil icon), commit, and the site updates in a minute or two.
+- **Project figures:** each project's `figures` in `data.js`: the image (`img/fig/`), its caption, and `wide: true` for a full-width drawing. The first figure is the large image at the top of the project page.
 - **Portfolio pages:** `img/pages/pNN.webp` (NN = the page number in the portfolio PDF). To add work, put new images there and list them in that project's `pages`.
 - **Project card images:** `img/cards/`. **Home page image:** `img/hero.webp`.
 - **The CV:** `cv/Dhiva_Abdul_Muhaimin_CV.pdf` is what every Download CV button gives. It is a draft built from the portfolio's About pages; replace it with your own CV under the same name. Its source is `cv/cv.html`.

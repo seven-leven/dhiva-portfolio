@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project · Dhiva Abdul Muhaimin</title>
 <link rel="stylesheet" href="style.css">
+<style>
+.hero-fig { margin: 8px 0 0; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--line); cursor: zoom-in; }
+.hero-fig img { width: 100%; height: auto; }
+.hero-cap, .fig figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 26px; padding: 40px 0 10px; }
+.fig { margin: 0; }
+.fig.wide { grid-column: 1 / -1; }
+.fig button { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; padding: 0; cursor: zoom-in; }
+.fig img { width: 100%; height: auto; }
+details.book { border-top: 1px solid var(--line); padding: 26px 0; }
+details.book summary { cursor: pointer; font-family: Montserrat, sans-serif; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--sage); font-size: 14px; }
+details.book .pages { padding-top: 22px; }
+@media (max-width: 860px) { .figs { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <nav class="nav"><div class="wrap">
@@ -21,9 +35,11 @@
     <div class="meta" id="meta"></div>
     <p class="line" id="line"></p>
   </header>
+  <figure class="hero-fig" id="hero"></figure>
+  <p class="hero-cap" id="herocap"></p>
   <div class="p-text" id="text"></div>
-  <p class="kicker" style="margin-top:28px">From the portfolio · click a page to enlarge</p>
-  <div class="pages" id="pages"></div>
+  <div class="figs" id="figs"></div>
+  <details class="book"><summary>See the portfolio pages</summary><div class="pages" id="pages"></div></details>
   <nav class="pn" id="pn"></nav>
 </main>
 
@@ -37,23 +53,32 @@
 const P = window.PROJECTS;
 const n = Math.min(P.length, Math.max(1, +new URLSearchParams(location.search).get("p") || 1));
 const p = P[n - 1];
+const figs = p.figures || [];
 document.title = `${p.title} · Dhiva Abdul Muhaimin`;
 document.getElementById("num").textContent = String(p.no).padStart(2, "0");
 document.getElementById("title").textContent = p.title;
 document.getElementById("meta").textContent = `${p.sem} · ${p.year} · ${p.kind}`;
 document.getElementById("line").textContent = p.line;
 document.getElementById("text").innerHTML = p.sections.map(([h, t]) => `<div><h4>${h}</h4><p>${t}</p></div>`).join("");
+// every picture on the page, in order, for the enlarge view: the figures, then the book pages
 const pages = p.pages.map((k) => `img/pages/p${String(k).padStart(2, "0")}.webp`);
+const all = figs.map((f) => f.src).concat(pages);
+if (figs[0]) {
+  document.getElementById("hero").innerHTML = `<img src="${figs[0].src}" alt="${figs[0].cap}" data-i="0">`;
+  document.getElementById("herocap").textContent = figs[0].cap;
+}
+document.getElementById("figs").innerHTML = figs.slice(1).map((f, i) =>
+  `<figure class="fig${f.wide ? " wide" : ""}"><button data-i="${i + 1}"><img src="${f.src}" alt="${f.cap}" loading="lazy"></button><figcaption>${f.cap}</figcaption></figure>`).join("");
 document.getElementById("pages").innerHTML = pages.map((src, i) =>
-  `<button data-i="${i}"><img src="${src}" alt="${p.title}, portfolio page ${i + 1}" loading="lazy"></button>`).join("");
+  `<button data-i="${figs.length + i}"><img src="${src}" alt="${p.title}, portfolio page ${i + 1}" loading="lazy"></button>`).join("");
 const prev = P[n - 2], next = P[n];
 document.getElementById("pn").innerHTML =
   (prev ? `<a href="project.html?p=${prev.no}"><small>← Previous</small><b>${prev.title}</b></a>` : "<span></span>") +
   (next ? `<a href="project.html?p=${next.no}" style="text-align:right"><small>Next →</small><b>${next.title}</b></a>` : `<a href="index.html#about" style="text-align:right"><small>Next →</small><b>About me</b></a>`);
-// lightbox
+// enlarge view
 const lb = document.getElementById("lb"), big = lb.querySelector("img"); let at = 0;
-const open = (i) => { at = (i + pages.length) % pages.length; big.src = pages[at]; lb.classList.add("on"); };
-document.getElementById("pages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) open(+b.dataset.i); });
+const open = (i) => { at = (i + all.length) % all.length; big.src = all[at]; lb.classList.add("on"); };
+document.querySelector("main").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); });
 lb.querySelector(".x").onclick = () => lb.classList.remove("on");
 lb.querySelector(".pv").onclick = (e) => { e.stopPropagation(); open(at - 1); };
 lb.querySelector(".nx").onclick = (e) => { e.stopPropagation(); open(at + 1); };
